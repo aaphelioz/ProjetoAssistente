@@ -1,0 +1,77 @@
+.auth-screen, .onboarding-screen {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.auth-frame, .onboarding-frame {
+  width: min(460px, 100%);
+  padding: 34px 30px 24px;
+  background: linear-gradient(160deg, rgba(25, 21, 24, 0.96), rgba(13, 11, 13, 0.98));
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  position: relative;
+  clip-path: polygon(0 14px, 14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px));
+}
+.auth-frame::before, .onboarding-frame::before {
+  content: '';
+  position: absolute; inset: 6px;
+  border: 1px solid rgba(185, 141, 155, 0.12);
+  pointer-events: none;
+  clip-path: polygon(0 10px, 10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+.brand-block { text-align: center; }
+.brand-sigil { width: 88px; height: 88px; filter: drop-shadow(0 0 18px rgba(114, 47, 69, 0.35)); }
+.brand-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  letter-spacing: 0.14em;
+  margin: 8px 0 4px;
+  color: var(--white);
+}
+.brand-title span { color: var(--rose); }
+.brand-subtitle { margin: 0; color: var(--grey); font-size: 13px; }
+
+.auth-card { margin-top: 20px; }
+.auth-tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--line); }
+.auth-tab {
+  flex: 1;
+  background: transparent;
+  color: var(--grey);
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 10px 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.auth-tab.active { color: var(--champagne); border-bottom-color: var(--burgundy); }
+
+.auth-form { display: flex; flex-direction: column; }
+.auth-form .btn { margin-top: 16px; }
+.auth-hint { color: var(--grey); font-size: 12px; text-align: center; margin: 10px 0 0; }
+.auth-message { margin-top: 14px; font-size: 13px; min-height: 20px; color: var(--champagne); }
+.auth-message.error { color: #e0a4b0; }
+.auth-footer { margin-top: 22px; text-align: center; color: rgba(145, 134, 139, 0.65); font-size: 9px; letter-spacing: 0.18em; }
+
+.onboarding-frame { width: min(560px, 100%); }
+.onboarding-sigil { width: 68px; height: 68px; }
+.onboarding-card { margin: 10px 0 18px; }
+
+.dev-link {
+  display: block;
+  margin-top: 10px;
+  padding: 10px;
+  background: rgba(69, 27, 43, 0.5);
+  border: 1px dashed var(--line-strong);
+  color: var(--champagne);
+  font-size: 11px;
+  word-break: break-all;
+}
+
+@media (max-width: 480px) {
+  .auth-frame, .onboarding-frame { padding: 26px 20px 20px; }
+  .brand-title { font-size: 23px; }
+}

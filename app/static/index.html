@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0D0B0D">
+  <meta name="description" content="Assistente de inteligência conversacional com memória de longo prazo.">
+  <title>ProjetoNina — Assistente de IA</title>
+  <link rel="icon" href="/static/assets/sigil.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/auth.css">
+  <link rel="stylesheet" href="/static/css/chat.css">
+  <link rel="stylesheet" href="/static/css/settings.css">
+</head>
+<body>
+  <div class="texture" aria-hidden="true"></div>
+
+  <!-- ===================== AUTENTICAÇÃO ===================== -->
+  <section id="auth-screen" class="screen auth-screen">
+    <div class="auth-frame">
+      <header class="brand-block">
+        <img src="/static/assets/sigil.svg" alt="" class="brand-sigil">
+        <p class="brand-eyebrow">SISTEMA CONVERSACIONAL</p>
+        <h1 class="brand-title">PROJETO<span>NINA</span></h1>
+        <p class="brand-subtitle">Inteligência com identidade. Memória com intenção.</p>
+        <div class="ornament-line"><i></i><b>◆</b><i></i></div>
+      </header>
+
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" data-auth-tab="login" role="tab">Entrar</button>
+          <button type="button" class="auth-tab" data-auth-tab="register" role="tab">Criar conta</button>
+        </div>
+
+        <form id="login-form" class="auth-form" autocomplete="on">
+          <label for="login-email">E-mail</label>
+          <input id="login-email" name="email" type="email" required autocomplete="email" placeholder="voce@exemplo.com">
+          <label for="login-password">Senha</label>
+          <input id="login-password" name="password" type="password" required autocomplete="current-password" placeholder="Sua senha">
+          <button type="submit" class="btn btn-primary">Acessar</button>
+          <button type="button" class="btn btn-ghost" data-open="reset">Esqueci minha senha</button>
+        </form>
+
+        <form id="register-form" class="auth-form hidden" autocomplete="on">
+          <label for="register-email">E-mail</label>
+          <input id="register-email" name="email" type="email" required autocomplete="email" placeholder="voce@exemplo.com">
+          <label for="register-name">Nome de exibição <span class="optional">opcional</span></label>
+          <input id="register-name" name="display_name" type="text" maxlength="80" autocomplete="name" placeholder="Como prefere ser chamado?">
+          <label for="register-password">Senha</label>
+          <input id="register-password" name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="Mínimo 8 caracteres, com letra e número">
+          <button type="submit" class="btn btn-primary">Criar conta</button>
+          <p class="auth-hint">Você confirmará seu e-mail antes do primeiro acesso.</p>
+        </form>
+
+        <div id="auth-message" class="auth-message" role="status" aria-live="polite"></div>
+      </div>
+
+      <footer class="auth-footer">ACESSO RESTRITO · AMBIENTE MULTI-USUÁRIO · DADOS ISOLADOS</footer>
+    </div>
+  </section>
+
+  <!-- ===================== ONBOARDING ===================== -->
+  <section id="onboarding-screen" class="screen onboarding-screen hidden">
+    <div class="onboarding-frame">
+      <img src="/static/assets/sigil.svg" alt="" class="onboarding-sigil">
+      <p class="brand-eyebrow">PRIMEIRO ACESSO</p>
+      <h1 class="display-title">Dê um nome à sua inteligência</h1>
+      <p class="muted">Esse nome é seu e fica vinculado apenas à sua conta. A personalidade da assistente já está definida e não muda com o nome nem com o modelo.</p>
+      <div class="ornament-line"><i></i><b>◆</b><i></i></div>
+
+      <form id="onboarding-form" class="onboarding-card">
+        <label for="assistant-name">Nome da assistente</label>
+        <input id="assistant-name" name="assistant_name" type="text" maxlength="60" required autocomplete="off" placeholder="Escolha livremente">
+        <label for="personal-context">Contexto pessoal <span class="optional">opcional</span></label>
+        <textarea id="personal-context" name="personal_context" maxlength="2000" rows="3" placeholder="Ex.: estou estudando direito, trabalho com dados, prefiro respostas diretas..."></textarea>
+        <button type="submit" class="btn btn-primary">Salvar e entrar</button>
+      </form>
+      <form id="logout-onboarding-form" class="hidden"></form>
+      <button type="button" class="btn btn-ghost" id="onboarding-logout">Sair da conta</button>
+    </div>
+  </section>
+
+  <!-- ===================== APLICAÇÃO ===================== -->
+  <section id="main-screen" class="screen main-screen hidden">
+    <div class="mobile-scrim" id="mobile-scrim"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <header class="sidebar-header">
+        <img src="/static/assets/sigil.svg" alt="" class="sidebar-sigil">
+        <div class="sidebar-brand">
+          <strong id="sidebar-ai-name">—</strong>
+          <small>PROJETO NINA</small>
+        </div>
+        <button type="button" class="icon-btn mobile-close" id="sidebar-close" aria-label="Fechar menu">✕</button>
+      </header>
+
+      <button type="button" class="btn btn-new-chat" id="new-chat-btn">
+        <span class="plus">✦</span> Nova conversa
+      </button>
+
+      <nav class="sidebar-nav" aria-label="Navegação principal">
+        <button type="button" class="nav-item" data-view="settings"><span>⚙</span> Configurações</button>
+        <button type="button" class="nav-item" data-view="memories"><span>◈</span> Memórias</button>
+        <button type="button" class="nav-item" data-view="files"><span>▤</span> Arquivos</button>
+      </nav>
+
+      <div class="conversation-section">
+        <p class="section-label">HISTÓRICO</p>
+        <div id="conversation-list" class="conversation-list"></div>
+      </div>
+
+      <footer class="sidebar-footer">
+        <div class="user-chip">
+          <span class="avatar" id="user-avatar">◈</span>
+          <div class="user-meta">
+            <strong id="user-name">—</strong>
+            <small id="user-email">—</small>
+          </div>
+        </div>
+        <button type="button" class="nav-item" id="logout-btn"><span>↪</span> Sair da conta</button>
+      </footer>
+    </aside>
+
+    <main class="main-area" id="main-area">
+      <header class="topbar">
+        <button type="button" class="icon-btn mobile-menu" id="mobile-menu" aria-label="Abrir menu">☰</button>
+        <div class="topbar-title">
+          <strong id="topbar-name">—</strong>
+          <span id="topbar-status" class="status-dot" title="Pronto"></span>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" id="header-settings" title="Configurações">⚙</button>
+        </div>
+      </header>
+
+      <div class="view-host" id="view-host">
+        <!-- Visão do chat -->
+        <div class="view chat-view" id="chat-view">
+          <div class="messages" id="messages" aria-live="polite"></div>
+          <div class="composer-wrap">
+            <form id="chat-form" class="composer">
+              <div class="composer-tools">
+                <label class="tool-toggle" title="Autoriza pesquisa na internet nesta mensagem">
+                  <input type="checkbox" id="allow-search" checked> <span>⌕ Pesquisar</span>
+                </label>
+                <label class="tool-toggle file-toggle" title="Anexar arquivo">
+                  <input type="file" id="file-input" class="hidden" multiple>
+                  <span>▤ Anexar</span>
+                </label>
+                <span id="attachment-list" class="attachment-list"></span>
+              </div>
+              <div class="composer-row">
+                <textarea id="chat-input" rows="1" maxlength="20000" placeholder="Escreva sua mensagem..." aria-label="Mensagem"></textarea>
+                <button type="submit" class="send-btn" id="send-btn" aria-label="Enviar mensagem">➤</button>
+              </div>
+              <p class="composer-note">Enter envia · Shift+Enter quebra linha</p>
+            </form>
+          </div>
+        </div>
+
+        <!-- Visão de configurações -->
+        <div class="view panel-view hidden" id="settings-view"></div>
+        <!-- Visão de memórias -->
+        <div class="view panel-view hidden" id="memories-view"></div>
+        <!-- Visão de arquivos -->
+        <div class="view panel-view hidden" id="files-view"></div>
+      </div>
+    </main>
+  </section>
+
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <div id="modal-root"></div>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

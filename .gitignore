@@ -1,0 +1,14 @@
+.env
+*.log
+dev-mailbox.log
+uploads/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.DS_Store
