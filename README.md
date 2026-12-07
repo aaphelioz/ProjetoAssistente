@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+<<<<<<< CABEÇA
 # ProjetoNina — Assistente de IA Web Multi-usuário
 
 Plataforma conversacional completa com **FastAPI + MySQL + OpenRouter** e interface em **HTML/CSS/JavaScript puro**. Cada conta possui nome próprio para a IA, histórico, memórias, arquivos, preferências e sessões **completamente isolados**.
@@ -6,58 +6,59 @@ Plataforma conversacional completa com **FastAPI + MySQL + OpenRouter** e interf
 > **Importante:** não existe SQLite em nenhum caminho do projeto — nem fallback, nem testes, nem desenvolvimento. Toda persistência é MySQL através de SQLAlchemy + Alembic.
 
 ---
+Teste Já: https://projetoassistente.onrender.com
 
 ## 1. Arquitetura
 
 ```
-app/
-├── main.py                  # app FastAPI, middlewares, handlers, SPA
-├── core/
-│   ├── config.py            # variáveis de ambiente (Pydantic Settings)
-│   ├── security.py          # Argon2id, tokens opacos, SHA-256, CSRF
-│   ├── errors.py            # erros de domínio + handlers JSON
-│   ├── rate_limit.py        # limitador de tentativas de login
-│   └── email.py             # SMTP (produção) / caixa de dev
-├── db/
-│   ├── base.py              # Base declarativa + convenções de FK/índice
-│   └── session.py           # engine MySQL, SessionLocal, get_db
-├── models/                  # users, settings, ai_configurations, sessions,
-│                            # conversations, messages, memories, files,
-│                            # message_attachments, usage_logs, email_tokens
-├── schemas/                 # validação Pydantic de entrada/saída
-├── api/
-│   ├── deps.py              # autenticação, onboarding e CSRF
-│   └── routes/              # auth, onboarding, conversations, messages,
-│                            # memories, settings, files, health
-├── services/
-│   ├── auth_service.py      # cadastro, login, sessões, recuperação
-│   ├── user_service.py      # onboarding e perfil
-│   ├── conversation_service.py
-│   ├── chat_service.py      # orquestração: histórico + IA + ferramentas
-│   ├── memory_service.py    # deduplicação e recuperação por relevância
-│   ├── memory_extractor.py  # extração de memórias durante o chat
-│   ├── persona.py           # personalidade central e fixa
-│   ├── openrouter_client.py # cliente HTTP da API externa
-│   ├── file_service.py
-│   ├── settings_service.py
-│   └── tools/               # web_search, registry, authorization
-└── static/                  # SPA (index.html, css/, js/, assets/)
-migrations/versions/0001_initial_schema.py
-tests/                       # integração real contra MySQL de teste
-scripts/smoke_test.py        # verificação contra servidor em execução
+aplicativo/
+├── main.py # aplicativo FastAPI, middlewares, manipuladores, SPA
+├── essencial/
+│ ├── config.py # variáveis de ambiente (Configurações Pydantic)
+│ ├── security.py # Argon2id, tokens opacos, SHA-256, CSRF
+│ ├── erros.py # erros de domínio + manipuladores JSON
+│ ├── rate_limit.py # limitador de tentativas de login
+│ └── email.py # SMTP (produção) /caixa de dev
+├── banco de dados/
+│ ├── base.py # Base declarativa + convenções de FK/índice
+│ └── session.py # mecanismo MySQL, SessionLocal, get_db
+├── modelos/ # usuários, configurações, ai_configurações, sessões,
+│ # conversas, mensagens, memórias, arquivos,
+│ # message_attachments, usage_logs, email_tokens
+├── esquemas/ # validação Pydantic de entrada/saída
+├── API/
+│ ├── deps.py # autenticação, integração e CSRF
+│ └── rotas/ # autenticação, integração, conversas, mensagens,
+│ # memórias, configurações, arquivos, saúde
+├── serviços/
+│ ├── auth_service.py # cadastro, login, sessões, recuperação
+│ ├── user_service.py # integração e perfil
+│ ├── conversão_serviço.py
+│ ├── chat_service.py # organização: histórico + IA + ferramentas
+│ ├── memory_service.py # desduplicação e recuperação por relevância
+│ ├── memory_extractor.py # extração de memórias durante o chat
+│ ├── persona.py # personalidade central e fixa
+│ ├── openrouter_client.py # cliente HTTP da API externa
+│ ├── file_service.py
+│ ├── configurações_serviço.py
+│ └── ferramentas/ # web_search, registro, autorização
+└── estático/ # SPA (index.html, css/, js/, ativos/)
+migrações/versões/0001_initial_schema.py
+testes/ # integração real contra MySQL de teste
+scripts/smoke_test.py # verificação contra servidor em execução
 ```
 
 ### Modelo de dados (MySQL)
 
-| Tabela | Finalidade |
+| Mesa | Finalidade |
 |---|---|
-| `users` | e-mail único, hash Argon2id, verificação, perfil |
-| `user_settings` | modelo, temperatura, tema, idioma, pesquisa, memória automática, contexto pessoal |
-| `ai_configurations` | **nome escolhido pelo usuário**, status do onboarding, versão da persona |
-| `sessions` | token em hash SHA-256, expiração, revogação, IP/User-Agent |
-| `email_tokens` | verificação e recuperação (hash, expiração, consumo) |
-| `conversations` | conversas por usuário, exclusão lógica |
-| `messages` | mensagens com papel, modelo, tokens e metadados (fontes/ferramentas) |
+| `usuários` | e-mail único, hash Argon2id, verificação, perfil |
+| `configurações_do usuário` | modelo, temperatura, tema, idioma, pesquisa, memória automática, contexto pessoal |
+| `configurações_ai` | **nome escolar pelo usuário**, status da integração, versão da persona |
+| `sessões` | token em hash SHA-256, expiração, revogação, IP/User-Agent |
+| `tokens_de-e-mail` | verificação e recuperação (hash, expiração, consumo) |
+| `conversas` | conversas por uso, exclusão lógica |
+| `mensagens` | mensagens com papel, modelo, tokens e metadados (fontes/ferramentas) |
 | `message_attachments` | vínculo many-to-many entre mensagens e arquivos |
 | `memories` | memórias de longo prazo com categoria, importância e reforço |
 | `files` | arquivos com dono, hash, mime e trecho textual |
