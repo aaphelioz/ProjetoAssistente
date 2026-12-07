@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ProjetoNina — Assistente de IA Web Multi-usuário
 
 Plataforma conversacional completa com **FastAPI + MySQL + OpenRouter** e interface em **HTML/CSS/JavaScript puro**. Cada conta possui nome próprio para a IA, histórico, memórias, arquivos, preferências e sessões **completamente isolados**.
@@ -211,3 +212,6 @@ Os testes usam `projeto_nina_test` (MySQL) e cobrem: cadastro/verificação/logi
 | `onboarding_required` | Nome da IA não escolhido | Completar a tela inicial |
 | Erro de conexão MySQL | Serviço parado ou senha errada | Verificar `DB_*` e `mysql -u nina -p` |
 | Modelos “de referência” | API do OpenRouter indisponível | Tentar novamente; a seleção continua funcional |
+=======
+# ProjetoAssistente
+>>>>>>> c9543f3aaaac37522a166c57dfffada45ee3c39b
